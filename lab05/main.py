@@ -15,9 +15,14 @@ def main():
     counts = count_levels(lines)
     error = top_errors(lines, 3)
 
-    total_parsed = counts["DEBUG"] + counts["INFO"] + counts["WARNING"] + counts["ERROR"]
-    total_errors = counts["ERROR"]
-    total_broken = counts["BROKEN"]
+    total_parsed = (
+            counts.get("DEBUG", 0) +
+            counts.get("INFO", 0) +
+            counts.get("WARNING", 0) +
+            counts.get("ERROR", 0)
+    )
+    total_errors = counts.get("ERROR", 0)
+    total_broken = counts.get("BROKEN", 0)
 
     print(total_parsed)
     print(total_errors)
