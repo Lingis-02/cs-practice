@@ -5,27 +5,28 @@ from logstats import count_levels, top_errors, format_report
 def main():
     file_name = input().strip()
 
-    if not os.path.exists(file_name):
+    try:
+        with open(file_name, encoding="utf-8") as f:
+            counts = count_levels(f)
+    except FileNotFoundError:
+        print("Файл не найден")
         return
 
-    log_file = open(file_name, mode="r", encoding="utf-8")
-    counts = count_levels(log_file)
-    log_file.close()
+    counts = count_levels(lines)
+    error = top_errors(lines, 3)
 
-    log_file = open(file_name, mode="r", encoding="utf-8")
-    errors = top_errors(log_file, 3)
-    log_file.close()
+    total_parsed = counts["DEBUG"] + counts["INFO"] + counts["WARNING"] + counts["ERROR"]
+    total_errors = counts["ERROR"]
+    total_broken = counts["BROKEN"]
 
-    total_parsed = counts["DEBUG"] + counts["INFO"] + counts["WARNING"] + counts["ERROR"] + counts["BROKEN"]
     print(total_parsed)
-    print(counts["ERROR"])
-    print(counts["BROKEN"])
+    print(total_errors)
+    print(total_broken)
 
     report_text = format_report(counts, errors)
-
-    report_file = open("report.txt", mode="w", encoding="utf-8")
-    report_file.write(report_text)
-    report_file.close()
+    with open("report.txt", "w", encoding="utf-8") as f:
+        f.write(report_text)
 
 
-main()
+if __name__ == "__main__":
+    main()
