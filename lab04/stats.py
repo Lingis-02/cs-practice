@@ -1,11 +1,9 @@
 def parse_record(line):
     clean_line = line.strip('\r\n').strip()
-
     if clean_line == "":
         raise ValueError("Ошибка во введённых данных. Пустая строка.")
 
     parts = clean_line.split(';')
-
     if len(parts) != 3:
         raise ValueError("Ошибка во введённых данных. Количество полей не равно трем.")
 
@@ -13,11 +11,11 @@ def parse_record(line):
     temp_str = parts[1].strip()
     date_str = parts[2].strip()
 
-    if city == "" or date_str == "" or len(date_str) != 10 or date_str.count("-") != 2:
+    if not city or not date_str:
         raise ValueError("Ошибка во введённых данных. Поле город или дата пусто.")
 
     try:
-        temp = float(temp_str)
+        temp = float(temp_str.replace(",", "."))
     except ValueError:
         raise ValueError("Ошибка во введённых данных. Температура не является числом")
 
@@ -63,7 +61,7 @@ def average_by_city(records):
 
     averages = {}
     for city in sums:
-        averages[city] = (sums[city]) / (cnts[city])
+        averages[city] = round(sums[city]/cnts[city], 1)
 
     return averages
 
