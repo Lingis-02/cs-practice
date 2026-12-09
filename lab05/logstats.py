@@ -53,10 +53,9 @@ def top_errors(lines: Iterable[str], n: int) -> list[list]:
 
 
 def format_report(counts: dict, errors: list[list]) -> str:
-    all_levels = ("BROKEN", "DEBUG", "ERROR", "INFO", "WARNING")
     res = ["Отчёт по журналу", ""]
-    for level in all_levels:
-        res.append(f"{level}: {counts.get(level, 0)}")
+    for level in sorted(counts.keys()):
+        res.append(f"{level}: {counts[level]}")
     res.append("")
     res.append("Частые ошибки:")
     for msg, count in errors:
