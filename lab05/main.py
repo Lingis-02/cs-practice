@@ -12,8 +12,8 @@ def main():
         print("Файл не найден")
         return
 
-    counts = count_levels(lines)
-    error = top_errors(lines, 3)
+    with open(file_name, encoding="utf-8") as f:
+        errors = top_errors(f, 3)
 
     total_parsed = (
             counts.get("DEBUG", 0) +
