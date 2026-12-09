@@ -4,7 +4,7 @@ from stats import read_valid, average_by_city, warmest_city
 def main():
     raw_lines = sys.stdin.read().splitlines()
 
-    meaningful_lines = sum(1 for line in raw_lines if line.strip('\r\n').strip() != "")
+    meaningful_lines = sum(1 for line in raw_lines if line.strip() != "")
 
     valid_records = read_valid(raw_lines)
 
@@ -23,4 +23,5 @@ def main():
         print("0.0")
 
 
-main()
+if __name__ == "__main__":
+    main()
