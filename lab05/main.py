@@ -1,4 +1,3 @@
-import os
 from logstats import count_levels, top_errors, format_report
 
 
@@ -19,7 +18,8 @@ def main():
             counts.get("DEBUG", 0) +
             counts.get("INFO", 0) +
             counts.get("WARNING", 0) +
-            counts.get("ERROR", 0)
+            counts.get("ERROR", 0) +
+            counts.get("BROKEN", 0)
     )
     total_errors = counts.get("ERROR", 0)
     total_broken = counts.get("BROKEN", 0)
