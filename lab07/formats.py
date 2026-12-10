@@ -52,31 +52,24 @@ def convert_value(text):
 
 def parse_settings(lines):
     settings = {}
-    current_key = ""
 
     for line in lines:
-        comment_index = line.find("#")
-        if comment_index != -1:
-            line = line[:comment_index]
+        clear_line = line.split("#")[0]
+        clean_line = clean_line.strip()
 
-        clean = line.strip()
-        if clean == "":
-            continue
+        if not clean_line:
+                continue
 
-        if clean.startswith("-") and current_key != "":
-            item = clean[1:].strip()
-            settings[current_key].append(convert_value(item))
-        elif ":" in clean:
-            key, _, val = clean.partition(":")
+        if ':' in clean_line:
+            key, value = clean_line.split(':', 1)
             key = key.strip()
-            val = val.strip()
+            value = value.strip()
 
-            if val == "":
-                settings[key] = []
-                current_key = key
-            else:
-                settings[key] = convert_value(val)
-                current_key = ""
+            try:
+                parsed_value = float(value.replace(',', '.'))
+                settings[key] = parsed_value
+            except ValueError:
+                settings[key] = value
 
     return settings
 
