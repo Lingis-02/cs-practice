@@ -30,3 +30,23 @@ print("последний элемент:", hours[-1])
 print("индексы 2–5:", hours[2:6])
 print("каждый второй:", hours[::2])
 print("в обратном порядке:", hours[::-1])
+
+print("*"*50)
+print("Задание 3. Строки и столбцы таблицы")
+print("*"*50)
+
+temperatures = np.array([
+    [12, 14, 13, 15],
+    [11, 13, 16, 17],
+    [10, 12, 15, 18],
+])
+
+print("shape:", temperatures.shape)
+print("ndim:", temperatures.ndim)
+print("size:", temperatures.size)
+print("вторая строка, третий столбец:", temperatures[1, 2])
+print("первая строка:", temperatures[0])
+print("последний столбец:", temperatures[:, -1])
+print("первые две строки без первого столбца:\n", temperatures[:2, 1:])
+print("центральный фрагмент 2×2:\n", temperatures[:2, 1:3])
+
