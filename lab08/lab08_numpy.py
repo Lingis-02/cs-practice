@@ -50,3 +50,24 @@ print("последний столбец:", temperatures[:, -1])
 print("первые две строки без первого столбца:\n", temperatures[:2, 1:])
 print("центральный фрагмент 2×2:\n", temperatures[:2, 1:3])
 
+print("*"*50)
+print("Задание 4. Прямоугольные срезы — 0,3 балла")
+print("*"*50)
+
+matrix = np.arange(1, 26).reshape(5, 5)
+
+first_three = matrix[:3]
+print("первые три строки:\n", first_three, "\nshape:", first_three.shape)
+
+last_two = matrix[-2:]
+print("последние две строки:\n", last_two, "\nshape:", last_two.shape)
+
+first_two_cols = matrix[:, :2]
+print("первые два столбца:\n", first_two_cols, "\nshape:", first_two_cols.shape)
+
+middle = matrix[1:4, 2:5]
+print("строки 1–3, столбцы 2–4:\n", middle, "\nshape:", middle.shape)
+
+corner = matrix[-2:, -2:]
+print("угловой блок 2×2:\n", corner, "\nshape:", corner.shape)
+
