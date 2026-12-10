@@ -97,3 +97,17 @@ changed_matrix[1:4, 1:4] = 100
 print("changed_matrix:\n", changed_matrix)
 print("исходная matrix:\n", matrix)
 
+print("*"*50)
+print("Задание 6. Изменение формы")
+print("*"*50)
+
+numbers = np.arange(12)
+table = numbers.reshape(3, 4)
+transposed = table.T
+
+print("numbers.shape:", numbers.shape)       # (12,)
+print("table.shape:", table.shape)           # (3,4)
+print("transposed.shape:", transposed.shape) # (4,3)
+
+#reshape(3,4) работает, потому что 3*4=12, т.е. столько же элементов, сколько в numbers
+#при том при reshape(5,3) вызовет ошибку, т.к. 5*3=15!=12: нельзя разложить 12 элементов на имеющиеся 15 ячеек
